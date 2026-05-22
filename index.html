@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王太泉的作品集 | 个人主页</title>
+  <link rel="icon" href="images/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 100px 22px 80px;
+    }
+
+    .hero canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #1d1d1f 0%, #0071e3 50%, #1d1d1f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 8s ease infinite;
+    }
+
+    [data-theme="dark"] .hero h1 {
+      background: linear-gradient(135deg, #f5f5f7 0%, #2997ff 50%, #f5f5f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { filter: hue-rotate(0deg); }
+      50% { filter: hue-rotate(30deg); }
+    }
+
+    .hero p {
+      font-size: 24px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-bottom: 32px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 500;
+      color: white;
+      background: var(--accent-color);
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 113, 227, 0.3);
+    }
+
+    .hero-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 113, 227, 0.4);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      padding: 40px 0;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    [data-theme="dark"] .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .card-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-image-wrapper img {
+      transform: scale(1.1);
+    }
+
+    .card-image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.6));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover .card-image-overlay {
+      opacity: 1;
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .card:hover h3 {
+      color: var(--accent-color);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 12px;
+      font-size: 12px;
+      background: var(--bg-tertiary);
+      border-radius: 12px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">王太泉</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="portfolio.html">作品集</a></li>
+        <li><a href="about.html">关于我</a></li>
+        <li><a href="contact.html">联系我</a></li>
+      </ul>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">
+        <img class="sun-icon" src="images/zhuti-taiyang.svg" alt="日间模式">
+        <img class="moon-icon" src="images/zhuti-yueliang.svg" alt="暗黑模式">
+      </button>
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <canvas id="heroCanvas"></canvas>
+      <div class="hero-content">
+        <h1>创造美好的数字体验</h1>
+        <p>前端开发者 · UI/UX 设计师 · 创意追求者</p>
+        <a href="#works" class="hero-btn">浏览作品</a>
+      </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works" class="container">
+      <div class="page-header">
+        <h1>精选作品</h1>
+        <p>以下是我近年来完成的一些项目</p>
+      </div>
+      
+      <div class="cards-grid">
+        <a href="detail.html?id=1" class="card">
+          <div class="card-image-wrapper">
+            <img src="https://placehold.co/600x400/667eea/ffffff?text=企业官网视觉全案" alt="企业官网视觉全案">
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <h3>企业官网视觉全案</h3>
+            <p>完整的企业品牌视觉系统与官网设计</p>
+            <span class="card-tag">网页界面设计</span>
+          </div>
+        </a>
+        
+        <a href="detail.html?id=2" class="card">
+          <div class="card-image-wrapper">
+            <img src="https://placehold.co/600x400/f093fb/ffffff?text=后台管理系统界面" alt="后台管理系统界面">
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <h3>后台管理系统界面</h3>
+            <p>企业级后台管理系统 UI 设计</p>
+            <span class="card-tag">网页界面设计</span>
+          </div>
+        </a>
+        
+        <a href="detail.html?id=3" class="card">
+          <div class="card-image-wrapper">
+            <img src="https://placehold.co/600x400/4facfe/ffffff?text=移动端APP界面设计" alt="移动端APP界面设计">
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <h3>移动端 APP 界面设计</h3>
+            <p>iOS 与 Android 双平台应用界面</p>
+            <span class="card-tag">移动端界面设计</span>
+          </div>
+        </a>
+        
+        <a href="detail.html?id=4" class="card">
+          <div class="card-image-wrapper">
+            <img src="https://placehold.co/600x400/43e97b/ffffff?text=AI场景插画" alt="AI场景插画">
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <h3>AI 场景插画 / 宣传海报</h3>
+            <p>使用 AIGC 工具创作的视觉素材</p>
+            <span class="card-tag">AIGC 视觉创作</span>
+          </div>
+        </a>
+        
+        <a href="detail.html?id=5" class="card">
+          <div class="card-image-wrapper">
+            <img src="https://placehold.co/600x400/fa709a/ffffff?text=商业品牌Banner" alt="商业品牌视觉Banner">
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <h3>商业品牌视觉 Banner</h3>
+            <p>品牌宣传与营销活动 Banner 设计</p>
+            <span class="card-tag">网页界面设计</span>
+          </div>
+        </a>
+        
+        <a href="detail.html?id=6" class="card">
+          <div class="card-image-wrapper">
+            <img src="https://placehold.co/600x400/a8edea/ffffff?text=短视频视觉创意" alt="短视频视觉创意成片">
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <h3>短视频视觉创意成片</h3>
+            <p>短视频内容的视觉设计与制作</p>
+            <span class="card-tag">AIGC 视觉创作</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 王太泉的作品集 · 使用 <a href="#">HTML</a> 与 <a href="#">CSS</a> 构建</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Particle Animation for Hero Section
+    class Particle {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * this.canvas.width;
+        this.y = Math.random() * this.canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.5 + 0.1;
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > this.canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > this.canvas.height) this.speedY *= -1;
+      }
+
+      draw(ctx) {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 113, 227, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    class ParticleNetwork {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.particles = [];
+        this.init();
+      }
+
+      init() {
+        this.resize();
+        for (let i = 0; i < 50; i++) {
+          this.particles.push(new Particle(this.canvas));
+        }
+        this.animate();
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      animate() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        
+        // Draw gradient background
+        const gradient = this.ctx.createRadialGradient(
+          this.canvas.width / 2, this.canvas.height / 2, 0,
+          this.canvas.width / 2, this.canvas.height / 2, this.canvas.width / 2
+        );
+        gradient.addColorStop(0, 'rgba(245, 245, 247, 0.8)');
+        gradient.addColorStop(1, 'rgba(255, 255, 255, 0.9)');
+        
+        if (document.documentElement.getAttribute('data-theme') === 'dark') {
+          gradient.addColorStop(0, 'rgba(29, 29, 31, 0.9)');
+          gradient.addColorStop(1, 'rgba(0, 0, 0, 0.95)');
+        }
+        
+        this.ctx.fillStyle = gradient;
+        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+        this.particles.forEach((particle, index) => {
+          particle.update();
+          particle.draw(this.ctx);
+
+          // Draw connections
+          this.particles.slice(index + 1).forEach(otherParticle => {
+            const dx = particle.x - otherParticle.x;
+            const dy = particle.y - otherParticle.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 120) {
+              this.ctx.beginPath();
+              this.ctx.moveTo(particle.x, particle.y);
+              this.ctx.lineTo(otherParticle.x, otherParticle.y);
+              const opacity = (1 - distance / 120) * 0.2;
+              this.ctx.strokeStyle = `rgba(0, 113, 227, ${opacity})`;
+              this.ctx.lineWidth = 1;
+              this.ctx.stroke();
+            }
+          });
+        });
+
+        requestAnimationFrame(() => this.animate());
+      }
+    }
+
+    // Initialize particle network on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('heroCanvas');
+      if (canvas) {
+        new ParticleNetwork(canvas);
+        
+        window.addEventListener('resize', () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        });
+      }
+    });
+  </script>
+</body>
+</html>

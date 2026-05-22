@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品详情 | 王太泉的作品集</title>
+  <link rel="icon" href="images/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .product-hero {
+      text-align: center;
+      padding: 60px 22px 40px;
+      background: var(--bg-secondary);
+      margin: 0 -9999px;
+      padding: 60px 9999px 40px;
+    }
+
+    .product-hero h1 {
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+      line-height: 1.05;
+    }
+
+    .product-hero .subtitle {
+      font-size: 24px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-bottom: 32px;
+    }
+
+    .product-image {
+      width: 100%;
+      max-width: 1000px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      margin: 0 auto 48px;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .product-image video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .detail-content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 22px;
+    }
+
+    .detail-section {
+      margin-bottom: 56px;
+    }
+
+    .detail-section h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-section p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .feature-item {
+      background: var(--bg-secondary);
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .feature-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .tech-tag {
+      padding: 8px 16px;
+      background: var(--accent-color);
+      color: white;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 500;
+      color: white;
+      background: var(--accent-color);
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .product-hero h1 {
+        font-size: 40px;
+      }
+
+      .product-hero .subtitle {
+        font-size: 20px;
+      }
+
+      .stats-bar {
+        gap: 32px;
+      }
+
+      .stat-value {
+        font-size: 32px;
+      }
+
+      .detail-content {
+        padding: 24px 16px;
+      }
+
+      .detail-section h2 {
+        font-size: 22px;
+      }
+
+      .detail-section p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">王太泉</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="portfolio.html">作品集</a></li>
+        <li><a href="about.html">关于我</a></li>
+        <li><a href="contact.html">联系我</a></li>
+      </ul>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">
+        <img class="sun-icon" src="images/zhuti-taiyang.svg" alt="日间模式">
+        <img class="moon-icon" src="images/zhuti-yueliang.svg" alt="暗黑模式">
+      </button>
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Product Hero -->
+    <section class="product-hero" id="product-hero">
+      <h1 id="project-title">作品标题</h1>
+      <p class="subtitle" id="project-subtitle">作品副标题</p>
+      
+      <div class="product-image">
+        <img id="project-image" src="" alt="项目预览图">
+      </div>
+
+      <div class="stats-bar" id="stats-bar">
+        <div class="stat-item">
+          <div class="stat-value">10K+</div>
+          <div class="stat-label">活跃用户</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">99.9%</div>
+          <div class="stat-label">可用性</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">500ms</div>
+          <div class="stat-label">响应时间</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail Content -->
+    <section class="detail-content">
+      <div class="detail-section">
+        <h2>项目背景</h2>
+        <p id="project-description">
+          这是项目的详细描述内容，介绍项目的背景、目标、实现过程以及最终成果。
+        </p>
+      </div>
+
+      <div class="detail-section">
+        <h2>核心功能</h2>
+        <div class="feature-list" id="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-title">精准定位</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-title">极速响应</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🛡️</div>
+            <div class="feature-title">安全可靠</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">📊</div>
+            <div class="feature-title">数据分析</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h2>技术实现</h2>
+        <p>
+          项目采用了前沿的技术方案，包括响应式设计、动画交互、性能优化等。
+          通过模块化开发方式，确保代码的可维护性和可扩展性。
+        </p>
+        <div class="tech-stack" id="tech-stack">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Tailwind CSS</span>
+          <span class="tech-tag">Node.js</span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h2>设计亮点</h2>
+        <p>
+          在设计上，我们注重用户体验的每一个细节。从配色方案到排版布局，
+          从交互动画到加载状态，都经过精心打磨，力求给用户带来最佳的使用体验。
+          采用苹果风格的简约设计语言，让产品既现代又优雅。
+        </p>
+      </div>
+
+      <div class="action-buttons">
+        <a href="index.html" class="btn-secondary">返回作品列表</a>
+        <a href="contact.html" class="btn-primary">联系我</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 王太泉的作品集 · 使用 <a href="#">HTML</a> 与 <a href="#">CSS</a> 构建</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const projects = {
+      '1': {
+        title: '企业官网视觉全案',
+        subtitle: '完整的企业品牌视觉系统与官网设计',
+        image: 'https://placehold.co/1200x600/667eea/ffffff?text=企业官网视觉全案',
+        description: '为一家科技企业打造完整的品牌视觉系统与官网设计项目。项目包含 Logo 设计、配色方案、字体规范、图标系统等完整的品牌视觉识别系统，以及响应式官网的全套页面设计。设计风格采用现代简约的科技感，同时保持品牌的亲和力与专业性。',
+        features: ['品牌视觉系统', '响应式官网', '交互动效', 'SEO优化'],
+        tech: ['Figma', 'Photoshop', 'Illustrator', 'After Effects']
+      },
+      '2': {
+        title: '后台管理系统界面',
+        subtitle: '企业级后台管理系统 UI 设计',
+        image: 'https://placehold.co/1200x600/f093fb/ffffff?text=后台管理系统界面',
+        description: '为一家大型企业设计功能完善的后台管理系统界面。系统包含数据可视化大屏、权限管理、内容管理、用户管理等核心模块。设计上注重信息架构的清晰性和操作流程的便捷性，采用卡片式布局和直观的导航设计，提升管理效率。',
+        features: ['数据可视化', '权限管理', '内容管理', '用户管理'],
+        tech: ['Figma', 'Sketch', 'Principle', 'Protopie']
+      },
+      '3': {
+        title: '商业品牌视觉 Banner',
+        subtitle: '品牌宣传与营销活动 Banner 设计',
+        image: 'https://placehold.co/1200x600/4facfe/ffffff?text=商业品牌视觉Banner',
+        description: '为多个品牌设计营销活动 Banner 和宣传物料。项目涵盖电商促销、新品发布、节日营销等多种场景。设计风格根据品牌调性和活动主题进行定制，注重视觉冲击力和转化效果，帮助品牌提升曝光度和用户点击率。',
+        features: ['电商促销', '新品发布', '节日营销', '品牌推广'],
+        tech: ['Photoshop', 'Illustrator', 'After Effects', 'Cinema 4D']
+      },
+      '4': {
+        title: '营销活动 H5 长页',
+        subtitle: '互动式营销活动页面设计',
+        image: 'https://placehold.co/1200x600/43e97b/ffffff?text=营销活动H5长页',
+        description: '设计多款互动式营销活动 H5 长页，支持活动报名、抽奖、分享等功能。页面设计注重视觉层次和用户体验，通过流畅的滚动动画和互动效果，提升用户参与度和活动转化率。适配各种移动设备，确保最佳浏览体验。',
+        features: ['活动报名', '抽奖系统', '社交分享', '移动适配'],
+        tech: ['Figma', 'HTML5', 'CSS3', 'JavaScript']
+      },
+      '5': {
+        title: '移动端 APP 界面设计',
+        subtitle: 'iOS 与 Android 双平台应用界面',
+        image: 'https://placehold.co/1200x600/fa709a/ffffff?text=移动端APP界面设计',
+        description: '为多个移动应用设计完整的界面系统，涵盖 iOS 和 Android 双平台。设计遵循各平台的设计规范与交互模式，同时保持品牌视觉的一致性。包含首页、列表、详情、个人中心等核心页面，以及各类组件和交互动效。',
+        features: ['双平台适配', '组件系统', '交互动效', '视觉规范'],
+        tech: ['Figma', 'Sketch', 'Principle', 'ProtoPie']
+      },
+      '6': {
+        title: '手机端适配页面设计',
+        subtitle: '响应式网页的移动端适配设计',
+        image: 'https://placehold.co/1200x600/a8edea/ffffff?text=手机端适配页面设计',
+        description: '为多个网站进行移动端适配设计，确保在各种设备上的最佳浏览体验。采用响应式设计方法，针对不同屏幕尺寸进行布局优化。注重触控操作的便捷性和加载性能，提升移动端用户的整体体验。',
+        features: ['响应式布局', '触控优化', '性能优化', '兼容性测试'],
+        tech: ['Figma', 'HTML5', 'CSS3', 'JavaScript']
+      },
+      '7': {
+        title: 'AI 场景插画 / 宣传海报',
+        subtitle: '使用 AIGC 工具创作的视觉素材',
+        image: 'https://placehold.co/1200x600/ff9a9e/ffffff?text=AI场景插画宣传海报',
+        description: '使用各类 AIGC 工具创作高质量的场景插画和宣传海报。项目包含产品场景插画、品牌宣传海报、活动海报等多种类型。通过精心设计的提示词和画面风格把控，生成符合品牌调性和商业需求的视觉素材。',
+        features: ['场景插画', '宣传海报', '提示词优化', '风格把控'],
+        tech: ['Midjourney', 'Stable Diffusion', 'DALL-E', 'Photoshop']
+      },
+      '8': {
+        title: '短视频视觉创意成片',
+        subtitle: '短视频内容的视觉设计与制作',
+        image: 'https://placehold.co/1200x600/fecfef/ffffff?text=短视频视觉创意成片',
+        description: '为短视频内容提供完整的视觉设计与制作方案。项目涵盖片头设计、转场效果、字幕排版、视觉特效等。注重视觉节奏和品牌调性的统一，通过创意视觉提升内容的吸引力和传播力。',
+        features: ['片头设计', '转场效果', '字幕排版', '视觉特效'],
+        tech: ['After Effects', 'Premiere Pro', 'Cinema 4D', 'Photoshop']
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectId = urlParams.get('id') || '1';
+    const project = projects[projectId] || projects['1'];
+
+    document.getElementById('project-title').textContent = project.title;
+    document.getElementById('project-subtitle').textContent = project.subtitle;
+    document.getElementById('project-description').textContent = project.description;
+    document.title = project.title + ' | 王太泉的作品集';
+
+    // 处理短视频视觉创意成片（项目ID为8）显示视频
+    const projectImageContainer = document.querySelector('.product-image');
+    if (projectId === '8') {
+      projectImageContainer.innerHTML = '<video src="images/视频.mp4" autoplay muted loop playsinline controls alt="项目预览图"></video>';
+    } else {
+      document.getElementById('project-image').src = project.image;
+    }
+
+    // Update features
+    const featureList = document.getElementById('feature-list');
+    const icons = ['🎯', '⚡', '🛡️', '📊'];
+    featureList.innerHTML = project.features.map((feature, index) => `
+      <div class="feature-item">
+        <div class="feature-icon">${icons[index]}</div>
+        <div class="feature-title">${feature}</div>
+      </div>
+    `).join('');
+
+    // Update tech stack
+    const techStack = document.getElementById('tech-stack');
+    techStack.innerHTML = project.tech.map(tech => `
+      <span class="tech-tag">${tech}</span>
+    `).join('');
+  </script>
+</body>
+</html>

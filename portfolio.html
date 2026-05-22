@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品集 | 王太泉的作品集</title>
+  <link rel="icon" href="images/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">王太泉</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="portfolio.html" class="active">作品集</a></li>
+        <li><a href="about.html">关于我</a></li>
+        <li><a href="contact.html">联系我</a></li>
+      </ul>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">
+        <img class="sun-icon" src="images/zhuti-taiyang.svg" alt="日间模式">
+        <img class="moon-icon" src="images/zhuti-yueliang.svg" alt="暗黑模式">
+      </button>
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <!-- 主要内容 -->
+  <main>
+    <!-- 页面头部 -->
+    <section class="page-header">
+      <div class="container">
+        <h1>作品集</h1>
+        <p>探索我的设计与开发作品</p>
+      </div>
+    </section>
+
+    <!-- 作品分类筛选 -->
+    <section class="container" style="margin-bottom: 48px;">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="web-design">网页界面设计</button>
+        <button class="filter-btn" data-filter="mobile-design">移动端界面设计</button>
+        <button class="filter-btn" data-filter="aigc">AIGC 视觉创作</button>
+      </div>
+    </section>
+
+    <!-- 作品网格列表 -->
+    <section class="container">
+      <div class="portfolio-grid">
+        <!-- 网页界面设计 -->
+        <a href="detail.html?id=1" class="portfolio-card-link">
+          <article class="portfolio-card" data-category="web-design">
+            <div class="card-image-wrapper">
+              <img src="https://placehold.co/600x400/667eea/ffffff?text=企业官网视觉全案" alt="企业官网视觉全案">
+              <div class="card-overlay">
+                <span class="card-tag">网页界面设计</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>企业官网视觉全案</h3>
+              <p>完整的企业品牌视觉系统与官网设计，包含 Logo、配色、字体规范及页面设计。</p>
+              <span class="card-link">查看详情 →</span>
+            </div>
+          </article>
+        </a>
+
+        <a href="detail.html?id=2" class="portfolio-card-link">
+          <article class="portfolio-card" data-category="web-design">
+            <div class="card-image-wrapper">
+              <img src="https://placehold.co/600x400/f093fb/ffffff?text=后台管理系统界面" alt="后台管理系统界面">
+              <div class="card-overlay">
+                <span class="card-tag">网页界面设计</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>后台管理系统界面</h3>
+              <p>企业级后台管理系统 UI 设计，支持数据可视化、权限管理等功能模块。</p>
+              <span class="card-link">查看详情 →</span>
+            </div>
+          </article>
+        </a>
+
+        <a href="detail.html?id=3" class="portfolio-card-link">
+          <article class="portfolio-card" data-category="web-design">
+            <div class="card-image-wrapper">
+              <img src="https://placehold.co/600x400/4facfe/ffffff?text=商业品牌视觉Banner" alt="商业品牌视觉Banner">
+              <div class="card-overlay">
+                <span class="card-tag">网页界面设计</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>商业品牌视觉 Banner</h3>
+              <p>品牌宣传与营销活动 Banner 设计，提升品牌曝光度与用户点击率。</p>
+              <span class="card-link">查看详情 →</span>
+            </div>
+          </article>
+        </a>
+
+        <a href="detail.html?id=4" class="portfolio-card-link">
+          <article class="portfolio-card" data-category="web-design">
+            <div class="card-image-wrapper">
+              <img src="https://placehold.co/600x400/43e97b/ffffff?text=营销活动H5长页" alt="营销活动H5长页">
+              <div class="card-overlay">
+                <span class="card-tag">网页界面设计</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>营销活动 H5 长页</h3>
+              <p>互动式营销活动页面设计，支持活动报名、抽奖、分享等功能。</p>
+              <span class="card-link">查看详情 →</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- 移动端界面设计 -->
+        <a href="detail.html?id=5" class="portfolio-card-link">
+          <article class="portfolio-card" data-category="mobile-design">
+            <div class="card-image-wrapper">
+              <img src="https://placehold.co/600x400/fa709a/ffffff?text=移动端APP界面设计" alt="移动端APP界面设计">
+              <div class="card-overlay">
+                <span class="card-tag">移动端界面设计</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>移动端 APP 界面设计</h3>
+              <p>iOS 与 Android 双平台应用界面设计，遵循平台设计规范与交互模式。</p>
+              <span class="card-link">查看详情 →</span>
+            </div>
+          </article>
+        </a>
+
+        <a href="detail.html?id=6" class="portfolio-card-link">
+          <article class="portfolio-card" data-category="mobile-design">
+            <div class="card-image-wrapper">
+              <img src="https://placehold.co/600x400/a8edea/ffffff?text=手机端适配页面设计" alt="手机端适配页面设计">
+              <div class="card-overlay">
+                <span class="card-tag">移动端界面设计</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>手机端适配页面设计</h3>
+              <p>响应式网页的移动端适配设计，确保在各种设备上的最佳浏览体验。</p>
+              <span class="card-link">查看详情 →</span>
+            </div>
+          </article>
+        </a>
+
+        <!-- AIGC 视觉创作 -->
+        <a href="detail.html?id=7" class="portfolio-card-link">
+          <article class="portfolio-card" data-category="aigc">
+            <div class="card-image-wrapper">
+              <img src="https://placehold.co/600x400/ff9a9e/ffffff?text=AI场景插画宣传海报" alt="AI场景插画宣传海报">
+              <div class="card-overlay">
+                <span class="card-tag">AIGC 视觉创作</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>AI 场景插画 / 宣传海报</h3>
+              <p>使用 AIGC 工具创作的高质量视觉素材，包含场景插画与宣传海报。</p>
+              <span class="card-link">查看详情 →</span>
+            </div>
+          </article>
+        </a>
+
+        <a href="detail.html?id=8" class="portfolio-card-link">
+          <article class="portfolio-card" data-category="aigc">
+            <div class="card-image-wrapper">
+              <img src="https://placehold.co/600x400/fecfef/ffffff?text=短视频视觉创意成片" alt="短视频视觉创意成片">
+              <div class="card-overlay">
+                <span class="card-tag">AIGC 视觉创作</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>短视频视觉创意成片</h3>
+              <p>短视频内容的视觉设计与制作，包含片头、转场、字幕等完整视觉方案。</p>
+              <span class="card-link">查看详情 →</span>
+            </div>
+          </article>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>© 2026 王太泉的作品集 · 使用 <a href="#">HTML</a> 与 <a href="#">CSS</a> 构建</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 作品集页面的分类筛选功能
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // 移除所有按钮的 active 状态
+          filterBtns.forEach(b => b.classList.remove('active'));
+          // 添加当前按钮的 active 状态
+          btn.classList.add('active');
+
+          const filter = btn.getAttribute('data-filter');
+
+          portfolioCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.style.display = 'block';
+              setTimeout(() => card.style.opacity = '1', 10);
+            } else {
+              card.style.opacity = '0';
+              setTimeout(() => card.style.display = 'none', 300);
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

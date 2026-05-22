@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系我 | 王太泉的作品集</title>
+  <link rel="icon" href="images/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .contact-container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 40px 22px;
+    }
+
+    .contact-card {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      padding: 48px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .contact-icon {
+      font-size: 64px;
+      margin-bottom: 24px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .contact-card h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      background: var(--accent-color);
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 113, 227, 0.3);
+    }
+
+    .email-link:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 113, 227, 0.4);
+    }
+
+    .email-icon {
+      font-size: 20px;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .info-item {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .info-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .info-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .info-value {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .info-value a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .info-value a:hover {
+      color: var(--accent-color);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--accent-color);
+      transform: translateY(-3px);
+    }
+
+    .quick-message {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      padding: 40px;
+    }
+
+    .quick-message h3 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 500;
+      color: white;
+      background: var(--accent-color);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        padding: 24px 16px;
+      }
+
+      .contact-card {
+        padding: 32px 20px;
+      }
+
+      .contact-card h2 {
+        font-size: 24px;
+      }
+
+      .email-link {
+        padding: 14px 24px;
+        font-size: 16px;
+      }
+
+      .quick-message {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">王太泉</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="portfolio.html">作品集</a></li>
+        <li><a href="about.html">关于我</a></li>
+        <li><a href="contact.html">联系我</a></li>
+      </ul>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">
+        <img class="sun-icon" src="images/zhuti-taiyang.svg" alt="日间模式">
+        <img class="moon-icon" src="images/zhuti-yueliang.svg" alt="暗黑模式">
+      </button>
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <div class="contact-container">
+      <!-- Email Card -->
+      <div class="contact-card">
+        <div class="contact-icon">💬</div>
+        <h2>期待收到您的消息</h2>
+        <p>无论是项目合作、技术交流还是职业咨询，我都很乐意与您交流</p>
+        <a href="mailto:zhangsan@email.com?subject=来自作品集的消息" class="email-link">
+          <span class="email-icon">📧</span>
+          <span>发送邮件</span>
+        </a>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div class="info-label">邮箱</div>
+          <div class="info-value">
+            <a href="mailto:zhangsan@email.com">zhangsan@email.com</a>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon">📱</div>
+          <div class="info-label">电话</div>
+          <div class="info-value">
+            <a href="tel:13800000000">138-0000-0000</a>
+          </div>
+        </div>
+        
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-label">位置</div>
+          <div class="info-value">北京市朝阳区</div>
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="social-links">
+        <a href="#" class="social-link">🔗</a>
+        <a href="#" class="social-link">🐦</a>
+        <a href="#" class="social-link">💼</a>
+        <a href="#" class="social-link">📺</a>
+      </div>
+
+      <!-- Quick Message Form -->
+      <div class="quick-message">
+        <h3>快速留言</h3>
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="name">您的姓名</label>
+            <input type="text" id="name" name="name" required placeholder="请输入您的姓名">
+          </div>
+          
+          <div class="form-group">
+            <label for="email">电子邮箱</label>
+            <input type="email" id="email" name="email" required placeholder="请输入您的邮箱">
+          </div>
+          
+          <div class="form-group">
+            <label for="message">留言内容</label>
+            <textarea id="message" name="message" required placeholder="请输入您想说的话..."></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">发送留言</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 王太泉的作品集 · 使用 <a href="#">HTML</a> 与 <a href="#">CSS</a> 构建</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('感谢您的留言！我会尽快回复您。');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
